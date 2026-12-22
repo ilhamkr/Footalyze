@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="backend/Footalyze.API/Footalyze.API.csproj" />
+  <Project Path="backend/Footalyze.Application/Footalyze.Application.csproj" />
+  <Project Path="backend/Footalyze.Domain/Footalyze.Domain.csproj" />
+  <Project Path="backend/Footalyze.Infrastructure/Footalyze.Infrastructure.csproj" />
+</Solution>
