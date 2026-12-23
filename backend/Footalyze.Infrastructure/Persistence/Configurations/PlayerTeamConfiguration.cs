@@ -1,0 +1,25 @@
+﻿using Footalyze.Domain.Entities;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Footalyze.Infrastructure.Persistence.Configurations
+{
+    public class PlayerTeamConfiguration : IEntityTypeConfiguration<PlayerTeam>
+    {
+        public void Configure(EntityTypeBuilder<PlayerTeam> builder)
+        {
+            builder.HasOne(pt=>pt.Player)
+                .WithMany(p=>p.PlayerTeams)
+                .HasForeignKey(pt=>pt.PlayerId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            builder.HasOne(pt => pt.Team)
+                .WithMany(t => t.PlayerTeams)
+                .HasForeignKey(pt => pt.TeamId)
+                .OnDelete(DeleteBehavior.Restrict);
+        }
+    }
+}
